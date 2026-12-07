@@ -71,7 +71,7 @@ p{margin:0;max-width:68ch}
 .kn{font:500 14px var(--mono);color:var(--fg);white-space:nowrap}
 .typ{display:inline-block;margin-left:6px;font:800 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);background:var(--chip);border-radius:6px;padding:1px 6px;vertical-align:2px}
 .kanal p{color:var(--dim);font-size:15px}
-.kanal img{grid-column:1/-1;width:100%;max-width:100%;aspect-ratio:8/1;object-fit:cover;border-radius:8px}
+.kanal img{grid-column:1/-1;margin:4px 0 6px;width:100%;max-width:100%;aspect-ratio:8/1;object-fit:cover;border-radius:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800}
 .chip.bleibt{background:var(--gelb);border-color:var(--gelb);color:var(--gruen-dunkel)}
@@ -198,7 +198,7 @@ h += kap("kanaele","Kanäle", `<p class="lead">${MG?"Alle Bereiche und Kanäle a
   D.bereiche.map(b=>`<article class="bereich">${b.bild?`<img src="bilder/${esc(b.bild)}" alt="Banner ${esc(b.name)}" loading="lazy">`:""}
    <div class="in"><h3 style="display:flex;gap:10px;align-items:center">${ic(b.emoji).replace("<img","<img width=\"26\" height=\"26\"")}${esc(b.name)}</h3>
    ${b.text?`<p style="color:var(--dim)">${md(b.text)}</p>`:""}
-   <div>${b.kanaele.map(k=>`<div class="kanal"><div class="kn">${k.typ==="sprache"?"":"#"}${esc(k.kanal)}${k.typ!=="text"?`<span class="typ">${esc(k.typ)}</span>`:""}</div><p>${md(k.text)}</p>${k.bild?`<img src="bilder/${esc(k.bild)}" alt="" loading="lazy">`:""}</div>`).join("")}</div></div></article>`).join(""), "ih_info_hub");
+   <div>${b.kanaele.map(k=>`<div class="kanal">${k.bild?`<img src="bilder/${esc(k.bild)}" alt="" loading="lazy">`:""}<div class="kn">${k.typ==="sprache"?"":"#"}${esc(k.kanal)}${k.typ!=="text"?`<span class="typ">${esc(k.typ)}</span>`:""}</div><p>${md(k.text)}</p></div>`).join("")}</div></div></article>`).join(""), "ih_info_hub");
 
 const R = D.rollen;
 h += kap("rollen","Rollen & Status", `<div class="zwei">
