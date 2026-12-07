@@ -14,7 +14,7 @@
 /* Layout: feste Seitenleiste mit Navigation links, Inhalt als Kapitel rechts; am Handy Leiste oben mit Kapitel-Chips */
 :root{
   --bg:#0c2820; --panel:#123a2f; --panel2:#174536; --line:rgba(143,217,187,.18);
-  --fg:#eef8f3; --dim:#a9cdbf; --mint:#8fd9bb; --brand:#254F41; --sun:#FFC83D; --chip:rgba(143,217,187,.12);
+  --fg:#eef8f3; --logo:#ffffff; --dim:#a9cdbf; --mint:#8fd9bb; --brand:#254F41; --sun:#FFC83D; --chip:rgba(143,217,187,.12);
   --display:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
   --body:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -22,10 +22,10 @@
 }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
   --bg:#f3f8f5; --panel:#ffffff; --panel2:#e7f2ec; --line:rgba(37,79,65,.16);
-  --fg:#12312a; --dim:#4f6f64; --mint:#1f7a5c; --brand:#254F41; --sun:#a86f00; --chip:rgba(37,79,65,.08); color-scheme:light}}
+  --fg:#12312a; --logo:#245B52; --dim:#4f6f64; --mint:#1f7a5c; --brand:#254F41; --sun:#a86f00; --chip:rgba(37,79,65,.08); color-scheme:light}}
 :root[data-theme="light"]{
   --bg:#f3f8f5; --panel:#ffffff; --panel2:#e7f2ec; --line:rgba(37,79,65,.16);
-  --fg:#12312a; --dim:#4f6f64; --mint:#1f7a5c; --brand:#254F41; --sun:#a86f00; --chip:rgba(37,79,65,.08); color-scheme:light}
+  --fg:#12312a; --logo:#245B52; --dim:#4f6f64; --mint:#1f7a5c; --brand:#254F41; --sun:#a86f00; --chip:rgba(37,79,65,.08); color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);font-weight:600}
 a{color:var(--mint)}
@@ -33,9 +33,9 @@ a{color:var(--mint)}
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 80px}
 nav.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;display:flex;flex-direction:column;gap:18px}
 .logo{display:flex;align-items:center;gap:10px;font:italic 900 20px/1 var(--display);letter-spacing:.02em}
-.logo img{width:44px;height:auto}
-:root[data-theme="light"] .logo img{filter:invert(28%) sepia(20%) saturate(900%) hue-rotate(110deg)}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .logo img{filter:invert(28%) sepia(20%) saturate(900%) hue-rotate(110deg)}}
+/* Logo als Maske, damit es genau in der Markenfarbe erscheint: hell GJ-Grün, dunkel weiß */
+.logo i{display:block;width:44px;aspect-ratio:240/129;background:var(--logo);
+  -webkit-mask:url(bilder/logo_weiss.png) center/contain no-repeat;mask:url(bilder/logo_weiss.png) center/contain no-repeat}
 .suche{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 15px var(--body)}
 .suche:focus{outline:2px solid var(--mint);outline-offset:1px}
 nav.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -156,7 +156,7 @@ mark{background:var(--sun);color:#1a1300;border-radius:3px;padding:0 2px}
 
 <div class="wrap">
   <nav class="side" aria-label="Kapitel">
-    <div class="logo"><img src="bilder/logo_weiss.png" alt="">GAME JUNKIES</div>
+    <div class="logo"><i aria-hidden="true"></i>GAME JUNKIES</div>
     <input id="suche" class="suche" type="search" placeholder="Im Handbuch suchen" aria-label="Im Handbuch suchen">
     <ul id="nav"></ul>
     <div class="stand" id="stand"></div>
