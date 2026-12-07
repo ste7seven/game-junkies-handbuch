@@ -13,7 +13,7 @@
 <style>
 /* Layout: feste Seitenleiste mit Navigation links, Inhalt als Kapitel rechts; am Handy Leiste oben mit Kapitel-Chips */
 :root{
-  /* Game-Junkies-Markenfarben: GJ-Grün #245B52, dunkleres Grün #1A413A, Junior-Mint #A6DCC6, Weiß, Sand #F2EAD3, Sunflower Yellow #FFC83D */
+  /* Game-Junkies-Markenfarben: GJ-Grün #245B52, dunkleres Grün #1A413A, Junior-Mint #A6DCC6, Weiß, Sand #F2EAD3, Sunflower Yellow #FFC83D; heller Hintergrund = helle Abstufung von Junior-Mint */
   --gelb:#FFC83D; --gruen-dunkel:#1A413A;
   --bg:#1A413A; --panel:#245B52; --panel2:#2B6A5F; --line:rgba(166,220,198,.22);
   --fg:#FFFFFF; --logo:#FFFFFF; --dim:#CFE3DA; --mint:#A6DCC6; --brand:#245B52; --sun:#FFC83D; --chip:rgba(166,220,198,.14);
@@ -23,11 +23,11 @@
   color-scheme:dark;
 }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
-  --bg:#F2EAD3; --panel:#FFFFFF; --panel2:#F8F3E6; --line:rgba(36,91,82,.18);
-  --fg:#1A413A; --logo:#245B52; --dim:#4C6B64; --mint:#245B52; --brand:#245B52; --sun:#245B52; --chip:rgba(166,220,198,.38); color-scheme:light}}
+  --bg:#E4F4ED; --panel:#FFFFFF; --panel2:#F1FAF6; --line:rgba(36,91,82,.16);
+  --fg:#1A413A; --logo:#245B52; --dim:#4C6B64; --mint:#245B52; --brand:#245B52; --sun:#245B52; --chip:rgba(166,220,198,.55); color-scheme:light}}
 :root[data-theme="light"]{
-  --bg:#F2EAD3; --panel:#FFFFFF; --panel2:#F8F3E6; --line:rgba(36,91,82,.18);
-  --fg:#1A413A; --logo:#245B52; --dim:#4C6B64; --mint:#245B52; --brand:#245B52; --sun:#245B52; --chip:rgba(166,220,198,.38); color-scheme:light}
+  --bg:#E4F4ED; --panel:#FFFFFF; --panel2:#F1FAF6; --line:rgba(36,91,82,.16);
+  --fg:#1A413A; --logo:#245B52; --dim:#4C6B64; --mint:#245B52; --brand:#245B52; --sun:#245B52; --chip:rgba(166,220,198,.55); color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);font-weight:600}
 a{color:var(--mint)}
