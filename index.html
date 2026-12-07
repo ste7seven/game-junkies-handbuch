@@ -13,19 +13,21 @@
 <style>
 /* Layout: feste Seitenleiste mit Navigation links, Inhalt als Kapitel rechts; am Handy Leiste oben mit Kapitel-Chips */
 :root{
-  --bg:#0c2820; --panel:#123a2f; --panel2:#174536; --line:rgba(143,217,187,.18);
-  --fg:#eef8f3; --logo:#ffffff; --dim:#a9cdbf; --mint:#8fd9bb; --brand:#254F41; --sun:#FFC83D; --chip:rgba(143,217,187,.12);
+  /* Game-Junkies-Markenfarben: GJ-Grün #245B52, dunkleres Grün #1A413A, Junior-Mint #A6DCC6, Weiß, Sand #F2EAD3, Sunflower Yellow #FFC83D */
+  --gelb:#FFC83D; --gruen-dunkel:#1A413A;
+  --bg:#1A413A; --panel:#245B52; --panel2:#2B6A5F; --line:rgba(166,220,198,.22);
+  --fg:#FFFFFF; --logo:#FFFFFF; --dim:#CFE3DA; --mint:#A6DCC6; --brand:#245B52; --sun:#FFC83D; --chip:rgba(166,220,198,.14);
   --display:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
   --body:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
-  --bg:#f3f8f5; --panel:#ffffff; --panel2:#e7f2ec; --line:rgba(37,79,65,.16);
-  --fg:#12312a; --logo:#245B52; --dim:#4f6f64; --mint:#1f7a5c; --brand:#254F41; --sun:#a86f00; --chip:rgba(37,79,65,.08); color-scheme:light}}
+  --bg:#F2EAD3; --panel:#FFFFFF; --panel2:#F8F3E6; --line:rgba(36,91,82,.18);
+  --fg:#1A413A; --logo:#245B52; --dim:#4C6B64; --mint:#245B52; --brand:#245B52; --sun:#245B52; --chip:rgba(166,220,198,.38); color-scheme:light}}
 :root[data-theme="light"]{
-  --bg:#f3f8f5; --panel:#ffffff; --panel2:#e7f2ec; --line:rgba(37,79,65,.16);
-  --fg:#12312a; --logo:#245B52; --dim:#4f6f64; --mint:#1f7a5c; --brand:#254F41; --sun:#a86f00; --chip:rgba(37,79,65,.08); color-scheme:light}
+  --bg:#F2EAD3; --panel:#FFFFFF; --panel2:#F8F3E6; --line:rgba(36,91,82,.18);
+  --fg:#1A413A; --logo:#245B52; --dim:#4C6B64; --mint:#245B52; --brand:#245B52; --sun:#245B52; --chip:rgba(166,220,198,.38); color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);font-weight:600}
 a{color:var(--mint)}
@@ -72,16 +74,16 @@ p{margin:0;max-width:68ch}
 .kanal img{grid-column:1/-1;width:100%;max-width:100%;aspect-ratio:8/1;object-fit:cover;border-radius:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800}
-.chip.bleibt{border-color:var(--sun);color:var(--sun)}
+.chip.bleibt{background:var(--gelb);border-color:var(--gelb);color:var(--gruen-dunkel)}
 .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .tag{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .tag h3{font:italic 900 15px var(--display);text-transform:uppercase;color:var(--dim)}
-.ev{border-radius:8px;padding:6px 8px;background:var(--chip);font-size:13px;line-height:1.35}
+.ev{border-radius:8px;padding:6px 8px;background:var(--chip);font-size:13px;line-height:1.35;overflow-wrap:anywhere;hyphens:auto}
 .ev time{display:block;font:500 12px var(--mono);color:var(--mint)}
-.ev.abend{background:var(--brand);color:#fff;border:1px solid var(--mint)}
-.ev.abend time{color:#ffe08a}
+.ev.abend{background:var(--gelb);color:var(--gruen-dunkel);border:1px solid var(--gelb)}
+.ev.abend time{color:var(--gruen-dunkel)}
 .ev.feed{border:1px dashed var(--line)}
 .leer{font-size:13px;color:var(--dim)}
 .immer{display:grid;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -137,7 +139,7 @@ td:first-child{font:500 14px var(--mono);color:var(--mint);white-space:nowrap}
 .version b{font:500 13px var(--mono);color:var(--mint)} .version span{color:var(--dim);font-variant-numeric:tabular-nums}
 .mehr{align-self:start;font:800 14px var(--body);padding:8px 16px;border-radius:999px;border:1px solid var(--mint);background:transparent;color:var(--mint);cursor:pointer}
 .offen li::before{background:var(--sun);border-radius:50%;transform:none}
-mark{background:var(--sun);color:#1a1300;border-radius:3px;padding:0 2px}
+mark{background:var(--gelb);color:var(--gruen-dunkel);border-radius:3px;padding:0 2px}
 .treffer0{color:var(--dim)}
 .oben{display:none}
 @media (max-width:900px){
@@ -201,7 +203,7 @@ h += kap("kanaele","Kanäle", `<p class="lead">${MG?"Alle Bereiche und Kanäle a
 const R = D.rollen;
 h += kap("rollen","Rollen & Status", `<div class="zwei">
   <div class="box"><h3>Plattformen</h3><div class="chips">${R.plattformen.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>
-  <div class="box"><h3>Status</h3><div class="chips">${R.status.map(x=>`<span class="chip${x.bleibt?" bleibt":""}">${esc(x.name)}</span>`).join("")}</div><p style="font-size:14px;color:var(--dim)">Läuft nach ${R.ablauf} Stunden ab. Gelb umrandet bleibt dauerhaft.</p></div>
+  <div class="box"><h3>Status</h3><div class="chips">${R.status.map(x=>`<span class="chip${x.bleibt?" bleibt":""}">${esc(x.name)}</span>`).join("")}</div><p style="font-size:14px;color:var(--dim)">Läuft nach ${R.ablauf} Stunden ab. Gelb markiert bleibt dauerhaft.</p></div>
   <div class="box"><h3>Benachrichtigungen</h3><div class="chips">${R.benachrichtigungen.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>
   <div class="box"><h3>Namensfarben (${R.farben.length})</h3><div class="chips">${R.farben.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>
 </div>
