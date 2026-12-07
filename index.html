@@ -267,6 +267,14 @@ h += kap("anleitungen","So geht's", `<div class="anleitungen">${I.mitglieder.anl
 
 document.getElementById("main").innerHTML = h;
 document.getElementById("nav").innerHTML = kapitel.map(k=>`<li><a href="#${k.id}">${esc(k.titel)}</a></li>`).join("");
+// Direkt geöffneter Link mit Sprungziel (#…): erst nach dem Aufbau der Seite hinspringen,
+// und nochmal, wenn Schriften und Bilder geladen sind (die verschieben sonst die Position)
+function zumZiel(){ const z = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (z) z.scrollIntoView(); }
+if (location.hash) {
+  requestAnimationFrame(zumZiel);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(zumZiel);
+  window.addEventListener("load", zumZiel, {once:true});
+}
 document.getElementById("stand").textContent = MG ? `Stand ${D.stand}` : `Stand ${D.stand} · Junior ${D.version}`;
 
 // Befehle filtern
